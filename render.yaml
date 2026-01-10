@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: spokane-taiko-api
+    env: ruby
+    buildCommand: "./bin/render-build.sh"
+    startCommand: "bundle exec puma -C config/puma.rb"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: spokane-taiko-db
+          property: connectionString
+      - key: RAILS_MASTER_KEY
+        sync: false
+
+databases:
+  - name: spokane-taiko-db
+    databaseName: spokane_taiko_production
+    user: spokane_taiko
